@@ -64,7 +64,7 @@ by("auto-off").onclick=()=>action(()=>toggle(false));
 by("auto-refresh").onclick=()=>action(async()=>{await refresh();message.textContent="Состояние обновлено."});
 by("manual-run").onclick=()=>action(()=>dispatch("discover.yml",{full_scan:"false",propose_prs:"true"}));
 by("cleanup-preview").onclick=()=>action(()=>dispatch("cleanup.yml",{execute:"false"}));
-by("cleanup-run").onclick=()=>{if(confirm("Удалить завершённые запуски старше 30 дней, сохраняя последние 10 на workflow? Удаление необратимо."))action(()=>dispatch("cleanup.yml",{execute:"true"}));};
+by("cleanup-run").onclick=()=>{if(confirm("Удалить завершённые запуски, кроме трёх последних на каждый workflow, независимо от даты? Удаление необратимо."))action(()=>dispatch("cleanup.yml",{execute:"true"}));};
 by("automation-forget").onclick=()=>{token.value="";message.textContent="Токен очищен."};
 window.addEventListener("pagehide",()=>{token.value="";});
 panel.querySelector("details").addEventListener("toggle",e=>{if(e.target.open&&!auto&&!busy)action(async()=>{await refresh();message.textContent="Состояние обновлено.";});});

@@ -1,12 +1,5 @@
 name: Capture real static UI previews for vitrine
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/capture_static.py"
-      - ".github/workflows/capture-static.yml"
-  schedule:
-    - cron: "41 4 * * 1"
   workflow_dispatch:
     inputs:
       repository:
@@ -36,11 +29,8 @@ jobs:
         env:
           PL_CODESTORE_TOKEN: ${{ secrets.PL_CODESTORE_TOKEN }}
           REPO: ${{ inputs.repository }}
-          EVENT_TYPE: ${{ github.event_name }}
         run: |
-          if [ "$EVENT_TYPE" = "push" ]; then
-            python -m scripts.capture_static --owner musikfed --repo Irila_baikal_v1.0 --budget 90
-          elif [ -n "$REPO" ]; then
+          if [ -n "$REPO" ]; then
             python -m scripts.capture_static --owner musikfed --repo "$REPO" --budget 90
           else
             python -m scripts.capture_static --owner musikfed --auto --budget 160

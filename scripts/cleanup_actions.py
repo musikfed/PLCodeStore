@@ -1,26 +1,22 @@
 """Manual maintenance for this repository only. Default is dry run."""
-from datetime import datetime, timedelta, timezone
 import json
 import os
 from collections import defaultdict
 from urllib.request import Request, urlopen
 
-KEEP = 10
-DAYS = 30
+KEEP = 3
 MAX_DELETE = 100
 MAX_PAGES = 20
 
-def choose(runs, now):
-    cutoff = now - timedelta(days=DAYS)
+def choose(runs):
     counts = defaultdict(int)
     selected = []
-    for run in sorted(runs, key=lambda x: x["created_at"], reverse=True):
+    for run in sorted(runs, key=lambda x: (x["created_at"], x["id"]), reverse=True):
         if run["status"] != "completed":
             continue
         key = run["workflow_id"]
         counts[key] += 1
-        created = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
-        if counts[key] > KEEP and created < cutoff:
+        if counts[key] > KEEP:
             selected.append(run)
     return selected[:MAX_DELETE]
 
@@ -45,9 +41,9 @@ def main():
             runs[run["id"]] = run
         if len(batch) < 100:
             break
-    selected = choose(runs.values(), datetime.now(timezone.utc))
+    selected = choose(runs.values())
     print("Mode:", "DELETE" if execute else "PREVIEW", "Candidates:", len(selected))
-    print(f"Keep {KEEP} completed runs per workflow; older than {DAYS} days only.")
+    print(f"Keep {KEEP} completed runs per workflow; no age restriction.")
     for run in selected:
         print(run["id"], run["created_at"], run.get("name", ""))
         if execute:

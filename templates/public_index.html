@@ -74,14 +74,14 @@
         <button type="button" class="btn btn-primary" id="manual-run">Опросить сейчас</button>
         <button type="button" class="btn btn-secondary" id="auto-refresh">Обновить состояние</button>
       </div>
-      <div class="automation-maint"><h3>Очистка Actions</h3><p>Завершённые запуски старше 30 дней; сохранить 10 последних на каждый workflow. До 100 удалений за раз.</p>
+      <div class="automation-maint"><h3>Очистка Actions</h3><p>Сохранить три последних завершённых запуска на каждый workflow, независимо от даты. Активные задачи не удаляются. До 100 удалений за раз.</p>
         <div class="automation-buttons"><button type="button" class="btn btn-secondary" id="cleanup-preview">Предпросмотр очистки</button><button type="button" class="btn btn-secondary" id="cleanup-run">Удалить старые запуски</button></div>
       </div>
       <div class="automation-auth">
         <label for="automation-token">Авторизация владельца (только для команд)</label>
         <p>Fine-grained GitHub token: только репозиторий PLCodeStore и Actions: Read and write. Токен не сохраняется и не отправляется за пределы GitHub API.</p>
         <div class="automation-token-row"><input id="automation-token" type="password" autocomplete="off" spellcheck="false" placeholder="Токен GitHub для этого сеанса"><button type="button" id="automation-forget" class="btn btn-secondary">Очистить токен</button></div>
-        <p>Без токена управляйте через GitHub: <a href="https://github.com/musikfed/PLCodeStore/actions/workflows/discover-auto.yml" target="_blank" rel="noopener noreferrer">Автоопрос</a> · <a href="https://github.com/musikfed/PLCodeStore/actions/workflows/discover.yml" target="_blank" rel="noopener noreferrer">Ручной опрос</a> · <a href="https://github.com/musikfed/PLCodeStore/actions/workflows/cleanup.yml" target="_blank" rel="noopener noreferrer">Очистка</a>.</p>
+        <p>Без токена управляйте через GitHub: <a href="https://github.com/musikfed/PLCodeStore/actions/workflows/discover-auto.yml" target="_blank" rel="noopener noreferrer">Автоопрос</a> · <a href="https://github.com/musikfed/PLCodeStore/actions/workflows/discover.yml" target="_blank" rel="noopener noreferrer">Ручной опрос</a> · <a href="https://github.com/musikfed/PLCodeStore/actions/workflows/capture-static.yml" target="_blank" rel="noopener noreferrer">Скриншоты вручную</a> · <a href="https://github.com/musikfed/PLCodeStore/actions/workflows/cleanup.yml" target="_blank" rel="noopener noreferrer">Очистка</a>.</p>
       </div>
       <p class="automation-message" id="automation-message" role="status" aria-live="polite"></p>
     </div>
