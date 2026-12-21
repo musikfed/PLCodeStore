@@ -1,12 +1,16 @@
 name: Discover and propose vitrine metadata
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/auto_vitrine.py"
-      - ".github/workflows/discover.yml"
-  schedule:
-    - cron: "19 5 * * *"
+  workflow_call:
+    inputs:
+      full_scan:
+        type: boolean
+        default: false
+      propose_prs:
+        type: boolean
+        default: true
+    secrets:
+      PL_CODESTORE_TOKEN:
+        required: true
   workflow_dispatch:
     inputs:
       full_scan:
@@ -44,7 +48,7 @@ jobs:
         env:
           PL_CODESTORE_TOKEN: ${{ secrets.PL_CODESTORE_TOKEN }}
           FULL_SCAN: ${{ inputs.full_scan || 'false' }}
-          PROPOSE: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.propose_prs }}
+          PROPOSE: ${{ inputs.propose_prs }}
         run: |
           args=(--owner musikfed --max-repos 60 --max-prs 8 --budget 430
             --state .plcodestore-cache/state.json --drafts .plcodestore-cache/drafts)

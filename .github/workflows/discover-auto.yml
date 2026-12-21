@@ -1,0 +1,29 @@
+name: Automatic repository discovery
+on:
+  schedule:
+    - cron: "19 5 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/discover-auto.yml"
+permissions:
+  contents: read
+jobs:
+  disable-on-install:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Disable automatic discovery by default
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/discover-auto.yml/disable"
+  discover:
+    if: github.event_name == 'schedule'
+    uses: ./.github/workflows/discover.yml
+    with:
+      full_scan: false
+      propose_prs: true
+    secrets: inherit
